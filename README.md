@@ -1,34 +1,13 @@
-# AIRI Lite Legal
+# AIRI Lite legacy links
 
-Static, multilingual legal pages for the AIRI Lite iOS app.
+The current [AIRI Lite support and legal documents](https://airi.moeru.ai/docs/en/lite/support/)
+are maintained in [moeru-ai/airi-docs](https://github.com/moeru-ai/airi-docs/tree/main/content/en/lite).
+Make changes under `content/<locale>/lite/` there.
 
-## Published pages
+GitHub Pages serves this repository's `docs/` directory for installed app versions and
+existing links. Each localized privacy, terms, or account deletion URL redirects to
+its counterpart on the main site. The original wording in `src/content.mjs` is
+archival. Only the route list, language names, and navigation labels are used here.
 
-- Privacy Policy
-- Terms of Service
-- Account Deletion
-- Simplified Chinese, Traditional Chinese, English, and Japanese
-
-The site is generated into `docs/` and published with GitHub Pages.
-
-## Build
-
-```sh
-npm run build
-npm run check
-```
-
-The build uses only Node.js and has no third-party dependencies.
-
-## Source layout
-
-- `src/content.mjs` — localized legal content
-- `src/template.mjs` — semantic HTML renderer
-- `static/` — shared CSS and JavaScript
-- `scripts/build.mjs` — static-site generator and integrity checks
-- `docs/` — generated GitHub Pages output
-
-## Privacy contact
-
-Account deletion is available inside AIRI Lite. For documentation corrections,
-open an issue in this repository without including personal information.
+Run `npm run build` to regenerate the pages and `npm run check` to verify them.
+Both commands use Node.js without third-party dependencies.

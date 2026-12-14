@@ -3,29 +3,24 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AIRI Lite Legal</title>
-  <meta name="description" content="Privacy Policy, Terms of Service, and Account Deletion for AIRI Lite.">
-  <link rel="icon" type="image/svg+xml" href="./assets/brand-icon.svg">
-  <link rel="stylesheet" href="./assets/styles.css?v=20260930-icon">
+  <title>AIRI Lite · Privacy Policy</title>
+  <link rel="canonical" href="https://airi.moeru.ai/docs/en/lite/privacy/">
   <script>
-    (() => {
-      const value = (navigator.languages?.[0] || navigator.language || 'en').toLowerCase()
-      const language = value.startsWith('zh-tw') || value.startsWith('zh-hk') || value.startsWith('zh-hant')
-        ? 'zh-Hant'
-        : value.startsWith('zh') ? 'zh-Hans' : value.startsWith('ja') ? 'ja' : 'en'
-      location.replace('./' + language + '/privacy/')
-    })()
+    // Limit language detection to supported paths and keep Traditional Chinese for Macau.
+    const language = (navigator.language || 'en').toLowerCase()
+    const locale = /^zh-(hant|tw|hk|mo)(-|$)/.test(language)
+      ? 'zh-Hant' : language.startsWith('zh') ? 'zh-Hans' : language.startsWith('ja') ? 'ja' : 'en'
+    location.replace('https://airi.moeru.ai/docs/' + locale + '/lite/privacy/' + location.hash)
   </script>
 </head>
-<body class="landing">
+<body>
   <main>
-    <h1>AIRI Lite Legal</h1>
-    <p>Choose a language to view the Privacy Policy, Terms of Service, and Account Deletion instructions.</p>
+    <h1>AIRI Lite · Privacy Policy</h1>
     <nav aria-label="Languages">
-      <a href="./zh-Hans/privacy/">简体中文</a>
-      <a href="./zh-Hant/privacy/">繁體中文</a>
-      <a href="./en/privacy/">English</a>
-      <a href="./ja/privacy/">日本語</a>
+      <a lang="zh-Hans" href="https://airi.moeru.ai/docs/zh-Hans/lite/privacy/">简体中文</a>
+      <a lang="zh-Hant" href="https://airi.moeru.ai/docs/zh-Hant/lite/privacy/">繁體中文</a>
+      <a lang="en" href="https://airi.moeru.ai/docs/en/lite/privacy/">English</a>
+      <a lang="ja" href="https://airi.moeru.ai/docs/ja/lite/privacy/">日本語</a>
     </nav>
   </main>
 </body>

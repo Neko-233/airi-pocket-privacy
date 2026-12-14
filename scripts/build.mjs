@@ -1,14 +1,14 @@
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { languages, localizedContent, pageModifiedDates, pageOrder } from '../src/content.mjs'
+import { languages, localizedContent, pageOrder } from '../src/content.mjs'
 import { renderLanguageRedirect, renderPage, renderRootRedirect } from '../src/template.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const output = resolve(root, 'docs')
 const checkOnly = process.argv.includes('--check')
 
-/** Generates every localized page from the shared template and content. */
+/** Generate the compatibility redirects for all previously published pages. */
 async function expectedFiles() {
   const files = new Map([
     ['index.html', renderRootRedirect()],
@@ -19,9 +19,7 @@ async function expectedFiles() {
     const content = localizedContent[locale]
     if (!content) throw new Error(`Missing content for ${locale}`)
     for (const page of pageOrder) {
-      if (!content.pages[page]) throw new Error(`Missing ${page} page for ${locale}`)
-      if (!content.pages[page].effectiveDate) throw new Error(`Missing ${page} effective date for ${locale}`)
-      if (!pageModifiedDates[page]) throw new Error(`Missing ${page} machine-readable modified date`)
+      if (!content.navigation[page]) throw new Error(`Missing ${page} label for ${locale}`)
       files.set(`${locale}/${page}/index.html`, renderPage(locale, content, page))
     }
     files.set(`${locale}/index.html`, renderLanguageRedirect(locale, content))
@@ -31,16 +29,23 @@ async function expectedFiles() {
   return files
 }
 
-/** Checks required metadata and locale coverage before emitting pages. */
+/** Check the canonical URL, scripted redirect and fallback for every legacy route. */
 async function validate(files) {
   for (const [path, html] of files) {
     if (!path.endsWith('.html')) continue
     if (!html.includes('<!doctype html>')) throw new Error(`${path}: missing doctype`)
     if (!html.includes('name="viewport"')) throw new Error(`${path}: missing viewport`)
     if (html.includes('undefined')) throw new Error(`${path}: contains undefined content`)
-    const page = path.split('/')[1]
-    if (pageModifiedDates[page] && !html.includes(`datetime="${pageModifiedDates[page]}"`)) {
-      throw new Error(`${path}: contains the wrong effective date`)
+    if (path === 'index.html') continue
+    const [locale, slug] = path.split('/')
+    const target = `https://airi.moeru.ai/docs/${locale}/lite/${slug === 'index.html' ? 'privacy' : slug}/`
+    for (const fragment of [
+      `rel="canonical" href="${target}"`,
+      `location.replace('${target}' + location.hash)`,
+      `content="0; url=${target}"`,
+      `<a href="${target}">`,
+    ]) {
+      if (!html.includes(fragment)) throw new Error(`${path}: missing ${fragment}`)
     }
   }
 
